@@ -60,8 +60,14 @@ export function EmergencyConsole({ mode = "full" }: { mode?: "full" | "report" }
         contacts: contacts.data ?? [],
         profile: profile.data ?? null,
       });
-      setReport(created.notifications);
       await queryClient.invalidateQueries();
+      if (created.queued) {
+        toast.warning(
+          "SOS queued on this device — alerts will start automatically when you reconnect",
+        );
+        return;
+      }
+      setReport(created.notifications);
       const sent = created.notifications.filter((n) => n.status === "sent").length;
       if (sent > 0) toast.success("SOS active — your contacts have been notified");
       else toast.warning("SOS active — no automatic channel delivered, see the status below");
