@@ -57,6 +57,7 @@ import { Route as RCodeRouteImport } from './routes/r.$code'
 import { Route as STokenRouteImport } from './routes/s.$token'
 import { Route as ApiPublicAnonSessionRouteImport } from './routes/api/public/anon-session'
 import { Route as ApiPublicPushConfigRouteImport } from './routes/api/public/push-config'
+import { Route as ApiPublicResendWebhookRouteImport } from './routes/api/public/resend-webhook'
 import { Route as ApiPublicSmsInboundRouteImport } from './routes/api/public/sms-inbound'
 import { Route as ApiPublicTwilioStatusRouteImport } from './routes/api/public/twilio-status'
 import { Route as GuardianEmergencyIdTokenRouteImport } from './routes/guardian.$emergencyId.$token'
@@ -300,6 +301,11 @@ const ApiPublicPushConfigRoute = ApiPublicPushConfigRouteImport.update({
   path: '/api/public/push-config',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicResendWebhookRoute = ApiPublicResendWebhookRouteImport.update({
+  id: '/api/public/resend-webhook',
+  path: '/api/public/resend-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSmsInboundRoute = ApiPublicSmsInboundRouteImport.update({
   id: '/api/public/sms-inbound',
   path: '/api/public/sms-inbound',
@@ -365,6 +371,7 @@ export interface FileRoutesByFullPath {
   '/s/$token': typeof STokenRoute
   '/api/public/anon-session': typeof ApiPublicAnonSessionRoute
   '/api/public/push-config': typeof ApiPublicPushConfigRoute
+  '/api/public/resend-webhook': typeof ApiPublicResendWebhookRoute
   '/api/public/sms-inbound': typeof ApiPublicSmsInboundRoute
   '/api/public/twilio-status': typeof ApiPublicTwilioStatusRoute
   '/guardian/$emergencyId/$token': typeof GuardianEmergencyIdTokenRoute
@@ -417,6 +424,7 @@ export interface FileRoutesByTo {
   '/s/$token': typeof STokenRoute
   '/api/public/anon-session': typeof ApiPublicAnonSessionRoute
   '/api/public/push-config': typeof ApiPublicPushConfigRoute
+  '/api/public/resend-webhook': typeof ApiPublicResendWebhookRoute
   '/api/public/sms-inbound': typeof ApiPublicSmsInboundRoute
   '/api/public/twilio-status': typeof ApiPublicTwilioStatusRoute
   '/guardian/$emergencyId/$token': typeof GuardianEmergencyIdTokenRoute
@@ -471,6 +479,7 @@ export interface FileRoutesById {
   '/s/$token': typeof STokenRoute
   '/api/public/anon-session': typeof ApiPublicAnonSessionRoute
   '/api/public/push-config': typeof ApiPublicPushConfigRoute
+  '/api/public/resend-webhook': typeof ApiPublicResendWebhookRoute
   '/api/public/sms-inbound': typeof ApiPublicSmsInboundRoute
   '/api/public/twilio-status': typeof ApiPublicTwilioStatusRoute
   '/guardian/$emergencyId/$token': typeof GuardianEmergencyIdTokenRoute
@@ -525,6 +534,7 @@ export interface FileRouteTypes {
     | '/s/$token'
     | '/api/public/anon-session'
     | '/api/public/push-config'
+    | '/api/public/resend-webhook'
     | '/api/public/sms-inbound'
     | '/api/public/twilio-status'
     | '/guardian/$emergencyId/$token'
@@ -577,6 +587,7 @@ export interface FileRouteTypes {
     | '/s/$token'
     | '/api/public/anon-session'
     | '/api/public/push-config'
+    | '/api/public/resend-webhook'
     | '/api/public/sms-inbound'
     | '/api/public/twilio-status'
     | '/guardian/$emergencyId/$token'
@@ -630,6 +641,7 @@ export interface FileRouteTypes {
     | '/s/$token'
     | '/api/public/anon-session'
     | '/api/public/push-config'
+    | '/api/public/resend-webhook'
     | '/api/public/sms-inbound'
     | '/api/public/twilio-status'
     | '/guardian/$emergencyId/$token'
@@ -647,6 +659,7 @@ export interface RootRouteChildren {
   STokenRoute: typeof STokenRoute
   ApiPublicAnonSessionRoute: typeof ApiPublicAnonSessionRoute
   ApiPublicPushConfigRoute: typeof ApiPublicPushConfigRoute
+  ApiPublicResendWebhookRoute: typeof ApiPublicResendWebhookRoute
   ApiPublicSmsInboundRoute: typeof ApiPublicSmsInboundRoute
   ApiPublicTwilioStatusRoute: typeof ApiPublicTwilioStatusRoute
   GuardianEmergencyIdTokenRoute: typeof GuardianEmergencyIdTokenRoute
@@ -990,6 +1003,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPushConfigRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/resend-webhook': {
+      id: '/api/public/resend-webhook'
+      path: '/api/public/resend-webhook'
+      fullPath: '/api/public/resend-webhook'
+      preLoaderRoute: typeof ApiPublicResendWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/sms-inbound': {
       id: '/api/public/sms-inbound'
       path: '/api/public/sms-inbound'
@@ -1108,6 +1128,7 @@ const rootRouteChildren: RootRouteChildren = {
   STokenRoute: STokenRoute,
   ApiPublicAnonSessionRoute: ApiPublicAnonSessionRoute,
   ApiPublicPushConfigRoute: ApiPublicPushConfigRoute,
+  ApiPublicResendWebhookRoute: ApiPublicResendWebhookRoute,
   ApiPublicSmsInboundRoute: ApiPublicSmsInboundRoute,
   ApiPublicTwilioStatusRoute: ApiPublicTwilioStatusRoute,
   GuardianEmergencyIdTokenRoute: GuardianEmergencyIdTokenRoute,

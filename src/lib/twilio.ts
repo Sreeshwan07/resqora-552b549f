@@ -55,7 +55,7 @@ export async function sendTwilioSms(
   const digits = to.replace(/[^\d+]/g, "");
   const e164 = digits.startsWith("+") ? digits : digits.length === 10 ? `+91${digits}` : `+${digits}`;
   if (e164.length < 8) return { status: "failed", error: "invalid_recipient" };
-  const form = new URLSearchParams({ To: e164, From: from, Body: body.slice(0, 320) });
+  const form = new URLSearchParams({ To: e164, From: from, Body: body.slice(0, 1000) });
   if (statusCallback) form.set("StatusCallback", statusCallback);
   try {
     const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {

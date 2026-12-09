@@ -38,7 +38,6 @@ export type SendAlertsResponse = {
 };
 
 const MAX_RECIPIENTS = 10;
-const PROVIDER_URL = "https://connector-gateway.lovable.dev/gatewayapi/mobile/single";
 
 function safeError(message: string): Error {
   // Deliberately terse: no provider bodies, secrets or stack details leak out.
@@ -98,13 +97,14 @@ export const sendEmergencyAlerts = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => Input.parse(input))
   .handler(async ({ data, context }): Promise<SendAlertsResponse> => {
     const { supabase, userId } = context;
-    const recordOutcome = async (id: string, status: SmsStatus, error?: string) => {
+    const recordOutcome = async (id: string, status: SmsStatus, error?: string, sid?: string) => {
       await supabase
         .from("emergency_alert_deliveries")
         .update({
           status,
           error: error ?? null,
-          sent_at: status === "sent" || status === "delivered" ? new Date().toISOString() : null,
+          sent_at: status === "sent" ? new Date().toISOString() : null,
+          ...(sid ? { provider_message_id: sid } : {}),
         })
         .eq("id", id);
     };
@@ -217,16 +217,16 @@ export const sendEmergencyAlerts = createServerFn({ method: "POST" })
     }
 
     // 5. Provider credentials stay server-side; absence is reported, not thrown.
-    const lovableKey = process.env.LOVABLE_API_KEY;
-    const connectionKey = process.env.GATEWAYAPI_API_KEY;
-    if (!lovableKey || !connectionKey) {
+    const { sendTwilioSms, twilioConfigured } = await import("@/lib/twilio");
+    if (!twilioConfigured()) {
       return { configured: false, alreadySent: false, results };
     }
-    const authHeaders: Record<string, string> = {
-      Authorization: `Bearer ${lovableKey}`,
-      "X-Connection-Api-Key": connectionKey,
-      "Content-Type": "application/json",
-    };
+    const appOrigin =
+      process.env["PUBLIC_APP_URL"]?.trim().replace(/\/$/, "") ||
+      (request ? new URL(request.url).origin : "");
+    const statusCallback = /^https:\/\//.test(appOrigin)
+      ? `${appOrigin}/api/public/twilio-status`
+      : undefined;
 
     /**
      * One contact's SMS, start to finish. Each call claims its own delivery row
@@ -248,52 +248,27 @@ export const sendEmergencyAlerts = createServerFn({ method: "POST" })
         return null;
       }
 
-      const msisdn = Number((row.contact_phone ?? "").replace(/[^\d]/g, ""));
-      if (!msisdn) {
-        await recordOutcome(row.id, "failed", "Invalid phone number");
-        return {
-          id: row.id,
-          contactId: row.contact_id,
-          status: "failed",
-          error: "Invalid phone number",
-        };
-      }
-
-      try {
-        const response = await fetch(PROVIDER_URL, {
-          method: "POST",
-          headers: authHeaders,
-          body: JSON.stringify({
-            sender: "RESQORA",
-            recipient: msisdn,
-            message: message.slice(0, 1000),
-          }),
-          signal: AbortSignal.timeout(20_000),
-        });
-        if (!response.ok) {
-          const body = await response.text();
-          // Provider detail stays in the server log only.
-          console.error(`RESQORA SMS failed [${response.status}]: ${body.slice(0, 300)}`);
-          await recordOutcome(row.id, "failed", `Provider error ${response.status}`);
-          return {
-            id: row.id,
-            contactId: row.contact_id,
-            status: "failed",
-            error: `Provider error ${response.status}`,
-          };
-        }
+      // sendTwilioSms never throws: it returns a truthful outcome for
+      // provider errors, rate limits, timeouts and network failures.
+      const outcome = await sendTwilioSms(row.contact_phone ?? "", message, statusCallback);
+      if (outcome.status === "sent") {
         // Accepted by the provider — not proof of handset delivery, so this
-        // stays "sent"; only a provider delivery receipt may set "delivered".
-        await recordOutcome(row.id, "sent");
+        // stays "sent"; only Twilio's signed status callback may set "delivered".
+        await recordOutcome(row.id, "sent", undefined, outcome.sid);
         return { id: row.id, contactId: row.contact_id, status: "sent" };
-      } catch (error) {
-        const reason =
-          error instanceof Error && error.name === "TimeoutError"
-            ? "Provider timeout"
-            : "Network error";
-        await recordOutcome(row.id, "failed", reason);
-        return { id: row.id, contactId: row.contact_id, status: "failed", error: reason };
       }
+      const reason =
+        outcome.error === "invalid_recipient"
+          ? "Invalid phone number"
+          : outcome.error === "timeout"
+            ? "Provider timeout"
+            : outcome.error === "network"
+              ? "Network error"
+              : outcome.error === "provider_429"
+                ? "Provider rate limit"
+                : "Provider error";
+      await recordOutcome(row.id, "failed", reason);
+      return { id: row.id, contactId: row.contact_id, status: "failed", error: reason };
     }
 
     // Independent recipients go out in parallel — allSettled, so one provider

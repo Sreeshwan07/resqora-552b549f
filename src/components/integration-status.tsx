@@ -65,9 +65,13 @@ export function IntegrationStatusCard({
             title="Emergency email"
             state={s?.emailProvider ? "configured" : "needs"}
             detail={
-              s?.emailProvider
+              s?.emailProvider && s.emailWebhook
                 ? "Email provider configured."
-                : "Email provider requires a verified sender domain."
+                : s?.emailProvider
+                  ? "Emails can send, but delivery confirmation is off. Missing: RESEND_WEBHOOK_SECRET."
+                  : s
+                    ? `Email is not configured. Missing: ${s.emailMissing.join(", ")}. A verified sender domain is required.`
+                    : "Checking…"
             }
           />
           <Row

@@ -39,7 +39,6 @@ const Payload = z
   })
   .passthrough();
 
-const PROVIDER_URL = "https://connector-gateway.lovable.dev/gatewayapi/mobile/single";
 const REPLAY_WINDOW_MS = 5 * 60_000;
 
 type SupabaseAdminClient =
@@ -77,6 +76,8 @@ function twiml() {
 /** The exact public URL Twilio signed (https behind the edge proxy). */
 function publicUrl(request: Request) {
   const u = new URL(request.url);
+  const configured = process.env["PUBLIC_APP_URL"]?.trim().replace(/\/$/, "");
+  if (configured && /^https:\/\//.test(configured)) return `${configured}${u.pathname}${u.search}`;
   const host = request.headers.get("x-forwarded-host") ?? u.host;
   const proto = /^(localhost|127\.)/.test(host) ? u.protocol : "https:";
   return `${proto}//${host}${u.pathname}${u.search}`;
@@ -95,44 +96,8 @@ async function sendReply(
     );
     return r.status === "sent" ? { status: "sent", sid: r.sid } : { status: r.status, error: r.error };
   }
-  return sendGatewayReply(to, message);
-}
-
-async function sendGatewayReply(to: string, message: string) {
-  const lovableKey = process.env["LOVABLE_API_KEY"];
-  const connectionKey = process.env["GATEWAYAPI_API_KEY"];
-  if (!lovableKey || !connectionKey) return { status: "pending" as const, error: "not_configured" };
-  const msisdn = Number(to.replace(/\D/g, ""));
-  if (!msisdn) return { status: "failed" as const, error: "invalid_recipient" };
-  try {
-    const response = await fetch(PROVIDER_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${lovableKey}`,
-        "X-Connection-Api-Key": connectionKey,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        sender: "RESQORA",
-        recipient: msisdn,
-        message: message.slice(0, 320),
-      }),
-      signal: AbortSignal.timeout(20_000),
-    });
-    if (!response.ok) {
-      const detail = await response.text();
-      console.error(
-        `RESQORA inbound SMS reply failed [${response.status}]: ${detail.slice(0, 200)}`,
-      );
-      // Accepted by the provider is the strongest claim we can make; a real
-      // delivery receipt is required before anything is called "delivered".
-      return { status: "failed" as const, error: `provider_${response.status}` };
-    }
-    return { status: "sent" as const };
-  } catch (error) {
-    const reason = error instanceof Error && error.name === "TimeoutError" ? "timeout" : "network";
-    return { status: "failed" as const, error: reason };
-  }
+  // No SMS provider configured: reported as pending, never simulated.
+  return { status: "pending", error: "not_configured" };
 }
 
 /**

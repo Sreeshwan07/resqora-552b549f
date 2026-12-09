@@ -15,9 +15,13 @@ export const Route = createFileRoute("/api/public/twilio-status")({
         if (raw.length > 8_000) return new Response("too large", { status: 413 });
         const params = parseTwilioForm(raw);
         const u = new URL(request.url);
+        const configured = process.env["PUBLIC_APP_URL"]?.trim().replace(/\/$/, "");
         const host = request.headers.get("x-forwarded-host") ?? u.host;
         const proto = /^(localhost|127\.)/.test(host) ? u.protocol : "https:";
-        const url = `${proto}//${host}${u.pathname}${u.search}`;
+        const url =
+          configured && /^https:\/\//.test(configured)
+            ? `${configured}${u.pathname}${u.search}`
+            : `${proto}//${host}${u.pathname}${u.search}`;
         if (!verifyTwilioSignature(url, params, request.headers.get("x-twilio-signature"), token)) {
           return new Response("invalid signature", { status: 401 });
         }
@@ -36,7 +40,8 @@ export const Route = createFileRoute("/api/public/twilio-status")({
               : { status: "failed", failed_at: now, error: `twilio_${params["ErrorCode"] ?? "undelivered"}`.slice(0, 60) },
           )
           .eq("provider_message_id", sid)
-          .eq("channel", "sms");
+          .eq("channel", "sms")
+          .neq("status", "delivered");
         return new Response(null, { status: 204 });
       },
     },

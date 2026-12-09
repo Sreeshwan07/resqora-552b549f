@@ -105,9 +105,7 @@ function SmsTestPage() {
       { label: "Inbound SMS number published to the app", ok: SMS_SOS_CONFIGURED },
       {
         label: "SMS provider (Twilio) configured",
-        ok:
-          (config.data?.twilio ?? false) ||
-          ((config.data?.gatewayKey ?? false) && (config.data?.providerKey ?? false)),
+        ok: config.data?.twilio ?? false,
       },
       {
         label: "Webhook authenticity check configured",

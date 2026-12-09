@@ -149,7 +149,8 @@ export async function prepareWhatsappShares(input: {
 export async function markWhatsappShared(id: string) {
   const { error } = await supabase
     .from("emergency_alert_deliveries")
-    .update({ status: "delivered", error: null, sent_at: new Date().toISOString() })
+    // "sent" = the user opened the share; WhatsApp gives no delivery receipt here.
+    .update({ status: "sent", error: null, sent_at: new Date().toISOString() })
     .eq("id", id);
   if (error) throw new Error(error.message);
 }

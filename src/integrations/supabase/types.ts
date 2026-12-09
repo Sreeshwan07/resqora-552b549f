@@ -31,6 +31,7 @@ export type Database = {
           upload_status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           analysis?: Json | null
@@ -73,6 +74,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -102,6 +104,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           blood_group: string
@@ -146,6 +149,7 @@ export type Database = {
           updated_at: string
           zone_type: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           advisory?: string | null
@@ -228,6 +232,7 @@ export type Database = {
           user_id: string | null
           victim_count: number
         }
+        ComputedFields: never
         Insert: {
           ack_at?: string | null
           ack_by?: string | null
@@ -341,6 +346,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           channel?: string
           contact_email?: string | null
@@ -404,6 +410,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -439,6 +446,7 @@ export type Database = {
           label: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detail?: string | null
@@ -475,6 +483,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           content: string
@@ -511,6 +520,7 @@ export type Database = {
           result: Json | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
@@ -565,6 +575,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_responder?: string | null
           created_at?: string
@@ -614,6 +625,7 @@ export type Database = {
           place_key: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           category: string
@@ -650,6 +662,7 @@ export type Database = {
           note: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emergency_id: string
@@ -702,6 +715,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           active?: boolean
@@ -763,6 +777,7 @@ export type Database = {
           task_key: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           completed_by?: string | null
@@ -811,6 +826,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bed_or_ward?: string | null
           created_at?: string
@@ -868,6 +884,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           assigned_by?: string | null
@@ -929,6 +946,7 @@ export type Database = {
           speed: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accuracy?: number | null
           battery_level?: number | null
@@ -974,6 +992,7 @@ export type Database = {
           urgency: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1012,6 +1031,7 @@ export type Database = {
           urgency: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -1054,6 +1074,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           category?: string
@@ -1077,28 +1098,29 @@ export type Database = {
       perf_test_runs: {
         Row: {
           created_at: string
-          environment: Json
+          environment: NonNullable<Json>
           finished_at: string
           id: string
-          results: Json
+          results: NonNullable<Json>
           started_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          environment?: Json
+          environment?: NonNullable<Json>
           finished_at?: string
           id?: string
-          results?: Json
+          results?: NonNullable<Json>
           started_at: string
           user_id: string
         }
         Update: {
           created_at?: string
-          environment?: Json
+          environment?: NonNullable<Json>
           finished_at?: string
           id?: string
-          results?: Json
+          results?: NonNullable<Json>
           started_at?: string
           user_id?: string
         }
@@ -1116,6 +1138,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           completed_at?: string | null
@@ -1173,6 +1196,7 @@ export type Database = {
           theme: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           allergies?: string | null
           approval_status?: Database["public"]["Enums"]["approval_status"]
@@ -1251,6 +1275,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1285,6 +1310,7 @@ export type Database = {
           updated_at: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           endpoint: string
@@ -1321,6 +1347,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           availability?: string
@@ -1372,6 +1399,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           assigned_emergency_id?: string | null
@@ -1428,6 +1456,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -1457,6 +1486,7 @@ export type Database = {
           label: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detail?: string | null
@@ -1498,6 +1528,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           channel: string
           created_at?: string
@@ -1573,6 +1604,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancelled_at?: string | null
           check_in_interval_minutes?: number | null
@@ -1675,6 +1707,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           confirmed_at?: string | null
           created_at?: string
@@ -1721,6 +1754,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           contact_id: string
           created_at?: string
@@ -1759,16 +1793,17 @@ export type Database = {
           detail: string | null
           event: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detail?: string | null
           event: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           user_agent?: string | null
           user_id?: string | null
         }
@@ -1777,7 +1812,7 @@ export type Database = {
           detail?: string | null
           event?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           user_agent?: string | null
           user_id?: string | null
         }
@@ -1794,6 +1829,7 @@ export type Database = {
           token: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1841,6 +1877,7 @@ export type Database = {
           sender_phone: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           command?: string | null
@@ -1890,6 +1927,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1922,6 +1960,7 @@ export type Database = {
           volunteer_id: string
           volunteer_user_id: string
         }
+        ComputedFields: never
         Insert: {
           assistance_required?: string[]
           completed_at?: string | null
@@ -1993,6 +2032,7 @@ export type Database = {
           verification_note: string | null
           verification_status: Database["public"]["Enums"]["volunteer_status"]
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           availability?: string
@@ -2043,6 +2083,7 @@ export type Database = {
           user_id: string
           volunteer_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decided_by?: string | null
@@ -2153,7 +2194,7 @@ export type Database = {
         Returns: Json
       }
       guardian_safe_journeys: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           destination_address: string
           emergency_id: string
@@ -2220,7 +2261,7 @@ export type Database = {
         Returns: number
       }
       my_guardian_links: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           emergency_id: string
           emergency_status: string
@@ -2305,7 +2346,10 @@ export type Database = {
         Args: { _from: string; _to: string }
         Returns: boolean
       }
-      safe_journey_live_statuses: { Args: never; Returns: string[] }
+      safe_journey_live_statuses: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       safe_journey_location: {
         Args: {
           _accuracy?: number
@@ -2513,7 +2557,7 @@ export type Database = {
         Returns: Json
       }
       volunteer_accepted_incidents: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address: string
           assistance_required: string[]
@@ -2538,7 +2582,7 @@ export type Database = {
         Returns: Json
       }
       volunteer_requests: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           approx_area: string
           assistance_required: string[]

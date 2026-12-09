@@ -108,7 +108,7 @@ export function WhatsappShareStatus({
           WhatsApp alerts
         </h2>
         <Badge variant="outline" className="rounded-full text-[10px]">
-          {rows.filter((row) => row.status === "delivered").length} of {reachable.length} shared
+          {rows.filter((row) => (row.status === "sent" || row.status === "delivered")).length} of {reachable.length} shared
         </Badge>
       </div>
 
@@ -148,7 +148,7 @@ export function WhatsappShareStatus({
                     ) : null}
                   </span>
                   <span className="flex items-center gap-2">
-                    {row.status === "delivered" ? (
+                    {(row.status === "sent" || row.status === "delivered") ? (
                       <span className="flex items-center gap-1 font-semibold text-success">
                         <Check className="size-3" aria-hidden="true" />
                         Shared
@@ -159,7 +159,7 @@ export function WhatsappShareStatus({
                     )}
                     <Button
                       size="sm"
-                      variant={row.status === "delivered" ? "outline" : "hero"}
+                      variant={(row.status === "sent" || row.status === "delivered") ? "outline" : "hero"}
                       disabled={busy === row.id}
                       onClick={() => share(row.id, row.contact_name, row.contact_phone)}
                     >
