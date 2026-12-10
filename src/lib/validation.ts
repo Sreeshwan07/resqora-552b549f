@@ -47,14 +47,19 @@ export const PHONE_DIAL_PREFIX = "+91";
 export function toPhoneDigits(raw: string | null | undefined): string {
   let digits = (raw ?? "").replace(/\D/g, "");
   if (digits.length > PHONE_MAX_LENGTH) {
-    digits = digits.slice(-PHONE_MAX_LENGTH);
+    // Drop a known country/trunk prefix; otherwise keep what was typed first
+    // (an extra trailing digit is ignored rather than shifting the number).
+    const stripped = digits.replace(/^(?:0091|91|0)(?=\d{10}$)/, "");
+    digits = stripped.length === PHONE_MAX_LENGTH ? stripped : digits.slice(0, PHONE_MAX_LENGTH);
   }
   return digits;
 }
 
 /** Normalised 10-digit number, or null when the input is not a valid mobile. */
 export function normalizeMobile(raw: string | null | undefined): string | null {
-  const digits = toPhoneDigits(raw);
+  const all = (raw ?? "").replace(/\D/g, "");
+  // Exactly 10 digits once a known prefix is removed — never a truncated longer number.
+  const digits = all.length > PHONE_MAX_LENGTH ? all.replace(/^(?:0091|91|0)(?=\d{10}$)/, "") : all;
   return INDIAN_MOBILE_RE.test(digits) ? digits : null;
 }
 

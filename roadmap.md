@@ -100,3 +100,13 @@ Open: full live incident end-to-end run on a physical device; real (non-simulati
 - [x] Batch 1: in-app performance tests (6 scenarios, measured, stored), charts, technical report export
 - [x] Batch 2: LIVE/RECENT/LAST KNOWN/UNAVAILABLE location labels and CONNECTING/QUEUED/SENDING/SENT/FAILED communication status on the SOS screen; offline SOS upload retry-safe (no duplicates)
 - [x] Batch 3: medical least-privilege review (volunteers see no medical data; Guardian view per-emergency + expiring; share links owner-created + expiring), service lists use one shared number list
+
+## Final hardening pass
+- [x] Real email sending (Resend) + signed delivery webhook; waits on RESEND_API_KEY, EMERGENCY_FROM_EMAIL, RESEND_WEBHOOK_SECRET
+- [x] App SOS texts use Twilio directly; old SMS gateway path removed; waits on Twilio credentials
+- [x] Only the server can mark an alert delivered (database rule)
+- [x] Missing lookup indexes added; phone normalisation no longer truncates
+- [x] Load test script (scripts/load-test.ts) and database security/concurrency tests
+- [ ] Five-second SOS countdown on every SOS button + full online/offline SOS browser test
+- [ ] Multi-account load test and concurrent responder acceptance (needs several test accounts)
+- [ ] Real phone / real inbox delivery test (needs provider credentials)

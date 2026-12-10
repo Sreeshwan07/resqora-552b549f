@@ -10,6 +10,8 @@ export default tseslint.config(
     // Auto-generated files are never hand-edited, so they are not linted either.
     ignores: [
       "dist",
+      ".oj-cache",
+      "node_modules",
       ".output",
       ".vinxi",
       "src/routeTree.gen.ts",
