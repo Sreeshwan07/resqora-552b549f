@@ -389,7 +389,9 @@ async function runEmergencyWorkflow(
   await transitionIncident(
     data.id,
     "assessing",
-    address ? "Location captured; situation being assessed." : "GPS attempted; situation being assessed.",
+    address
+      ? "Location captured; situation being assessed."
+      : "GPS attempted; situation being assessed.",
   ).catch(() => undefined);
   await transitionIncident(data.id, "alerting", "Notifying trusted contacts.").catch(
     () => undefined,
@@ -647,9 +649,7 @@ async function runEmergencyWorkflow(
     (item) => item.status === "sent" || item.status === "delivered",
   );
   const manualChannels = report.filter((item) => item.status === "ready");
-  const outcomeSummary = report
-    .map((item) => `${item.channel}: ${item.status}`)
-    .join(", ");
+  const outcomeSummary = report.map((item) => `${item.channel}: ${item.status}`).join(", ");
   await logEvent(data.id, options.userId, "SOS activation completed", outcomeSummary);
   await logEvent(
     data.id,

@@ -23,13 +23,7 @@ export const FRESHNESS_STYLE: Record<Freshness, string> = {
 
 /** Communication states — "SENT" only when the server confirmed it. */
 export type CommState =
-  | "CONNECTING"
-  | "QUEUED"
-  | "SENDING"
-  | "SENT"
-  | "DELIVERED"
-  | "FAILED"
-  | "UNKNOWN";
+  "CONNECTING" | "QUEUED" | "SENDING" | "SENT" | "DELIVERED" | "FAILED" | "UNKNOWN";
 
 export function commStateFromOutcome(
   status: "delivered" | "sent" | "ready" | "unavailable" | "skipped" | "failed",

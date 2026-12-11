@@ -18,9 +18,7 @@ export const Route = createFileRoute("/api/public/resend-webhook")({
         if (!secret) return new Response("Email webhook is not configured", { status: 503 });
         const raw = await request.text();
         if (raw.length > 64_000) return new Response("too large", { status: 413 });
-        const { verifyResendWebhook, mapResendEvent } = await import(
-          "@/lib/email-provider.server"
-        );
+        const { verifyResendWebhook, mapResendEvent } = await import("@/lib/email-provider.server");
         const ok = verifyResendWebhook({
           raw,
           id: request.headers.get("svix-id"),

@@ -96,17 +96,23 @@ export function HelplineCard() {
       </CardHeader>
       <CardContent className="space-y-3">
         <p className="text-xs text-muted-foreground">
-          Free government helpline. Tapping a button opens your phone's dialer — RESQORA never
-          calls automatically and is not directly connected to {TELE_MANAS.name}.
+          Free government helpline. Tapping a button opens your phone's dialer — RESQORA never calls
+          automatically and is not directly connected to {TELE_MANAS.name}.
         </p>
         <div className="flex flex-wrap gap-2">
           <Button asChild size="sm">
-            <a href={telHref(TELE_MANAS.primary)} aria-label={`Call ${TELE_MANAS.name} ${TELE_MANAS.primary}`}>
+            <a
+              href={telHref(TELE_MANAS.primary)}
+              aria-label={`Call ${TELE_MANAS.name} ${TELE_MANAS.primary}`}
+            >
               <Phone className="size-4" aria-hidden="true" /> Call {TELE_MANAS.primary}
             </a>
           </Button>
           <Button asChild size="sm" variant="outline">
-            <a href={telHref(TELE_MANAS.alternate)} aria-label={`Call ${TELE_MANAS.name} ${TELE_MANAS.alternate}`}>
+            <a
+              href={telHref(TELE_MANAS.alternate)}
+              aria-label={`Call ${TELE_MANAS.name} ${TELE_MANAS.alternate}`}
+            >
               <Phone className="size-4" aria-hidden="true" /> Call {TELE_MANAS.alternate}
             </a>
           </Button>

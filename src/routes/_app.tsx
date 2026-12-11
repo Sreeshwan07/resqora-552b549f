@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Outlet, createFileRoute, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { AppLayout } from "@/components/layouts/app-layout";
@@ -20,6 +20,7 @@ function AppShellRoute() {
   const navigate = useNavigate();
   const href = useRouterState({ select: (state) => state.location.href });
   const [checked, setChecked] = useState(false);
+  const redirected = useRef(false);
 
   // The session is verified once per app entry, not on every in-app navigation.
   useEffect(() => {
@@ -28,6 +29,9 @@ function AppShellRoute() {
     void supabase.auth.getUser().then(({ data, error }) => {
       if (cancelled) return;
       if (error || !data.user) {
+        // Redirect once, and never wrap the sign-in page inside itself.
+        if (redirected.current || href.startsWith("/auth")) return;
+        redirected.current = true;
         void navigate({ to: "/auth", search: { redirect: href }, replace: true });
         return;
       }

@@ -39,8 +39,7 @@ export function parseTwilioForm(raw: string) {
 }
 
 export type TwilioSend =
-  | { status: "sent"; sid: string }
-  | { status: "pending" | "failed"; error: string };
+  { status: "sent"; sid: string } | { status: "pending" | "failed"; error: string };
 
 /** "sent" means Twilio accepted it; delivery is only recorded from Twilio's status callback. */
 export async function sendTwilioSms(
@@ -53,7 +52,11 @@ export async function sendTwilioSms(
   const from = process.env["TWILIO_PHONE_NUMBER"]?.trim();
   if (!sid || !token || !from) return { status: "pending", error: "not_configured" };
   const digits = to.replace(/[^\d+]/g, "");
-  const e164 = digits.startsWith("+") ? digits : digits.length === 10 ? `+91${digits}` : `+${digits}`;
+  const e164 = digits.startsWith("+")
+    ? digits
+    : digits.length === 10
+      ? `+91${digits}`
+      : `+${digits}`;
   if (e164.length < 8) return { status: "failed", error: "invalid_recipient" };
   const form = new URLSearchParams({ To: e164, From: from, Body: body.slice(0, 1000) });
   if (statusCallback) form.set("StatusCallback", statusCallback);

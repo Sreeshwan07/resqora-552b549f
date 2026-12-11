@@ -107,6 +107,7 @@ Open: full live incident end-to-end run on a physical device; real (non-simulati
 - [x] Only the server can mark an alert delivered (database rule)
 - [x] Missing lookup indexes added; phone normalisation no longer truncates
 - [x] Load test script (scripts/load-test.ts) and database security/concurrency tests
-- [ ] Five-second SOS countdown on every SOS button + full online/offline SOS browser test
+- [x] Five-second SOS countdown on all three SOS buttons (countdown + cancel tested)
+- [ ] Full SOS send and offline-queue browser test (would alert real contacts; needs a test account)
 - [ ] Multi-account load test and concurrent responder acceptance (needs several test accounts)
 - [ ] Real phone / real inbox delivery test (needs provider credentials)

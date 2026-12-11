@@ -169,7 +169,9 @@ function HomePage() {
       });
       await queryClient.invalidateQueries();
       if (created.queued) {
-        toast.warning("SOS queued on this device — alerts will start automatically when you reconnect");
+        toast.warning(
+          "SOS queued on this device — alerts will start automatically when you reconnect",
+        );
         return;
       }
       toast.success("SOS activated — check each contact delivery status");
@@ -363,6 +365,7 @@ function HomePage() {
         title="Send SOS now?"
         description="RESQORA captures your GPS position and alerts your trusted contacts immediately."
         confirmLabel="Send SOS"
+        countdownSeconds={5}
         onConfirm={() => void triggerSos()}
       />
 

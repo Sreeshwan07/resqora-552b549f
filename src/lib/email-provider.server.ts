@@ -13,7 +13,8 @@ export type ProviderResult =
 
 export const EMAIL_NOT_CONFIGURED = "Email service is not configured.";
 const RESEND_URL = "https://api.resend.com/emails";
-const SENDER_RE = /^(?:[^<>@]{1,80}<\s*[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}\s*>|[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,})$/;
+const SENDER_RE =
+  /^(?:[^<>@]{1,80}<\s*[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}\s*>|[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,})$/;
 
 const env = (name: string) => process.env[name]?.trim() ?? "";
 

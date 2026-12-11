@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Camera, CheckCircle2, Loader2, ShieldCheck, Siren } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { ConfirmModal } from "@/components/system/confirm-modal";
 import { useAuth } from "@/hooks/use-auth";
 import { activeEmergencyQuery, contactsQuery, profileQuery } from "@/lib/api";
 import { confirmSafe, createEmergency, type NotificationOutcome } from "@/lib/emergency";
@@ -41,6 +42,7 @@ export function EmergencyConsole({ mode = "full" }: { mode?: "full" | "report" }
   );
 
   const [sosBusy, setSosBusy] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const [report, setReport] = useState<NotificationOutcome[] | null>(null);
 
   /** One tap: create the session, capture GPS, start tracking and notify. */
@@ -138,7 +140,7 @@ export function EmergencyConsole({ mode = "full" }: { mode?: "full" | "report" }
               size="xl"
               disabled={sosBusy}
               className="h-20 rounded-xl bg-alert text-base font-bold text-alert-foreground shadow-lg shadow-alert/25 transition-transform hover:bg-alert/90 active:scale-[0.98] sm:h-24 sm:text-lg"
-              onClick={triggerSos}
+              onClick={() => (user ? setConfirmOpen(true) : void triggerSos())}
             >
               {sosBusy ? (
                 <Loader2 className="size-6 animate-spin" aria-hidden="true" />
@@ -217,6 +219,16 @@ export function EmergencyConsole({ mode = "full" }: { mode?: "full" | "report" }
           </ul>
         </div>
       )}
+      <ConfirmModal
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        tone="emergency"
+        title="Send SOS now?"
+        description="RESQORA captures your GPS position and alerts your trusted contacts."
+        confirmLabel="Send SOS"
+        countdownSeconds={5}
+        onConfirm={() => void triggerSos()}
+      />
     </section>
   );
 }

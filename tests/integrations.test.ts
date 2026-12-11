@@ -6,7 +6,12 @@ import { TELE_MANAS, telHref } from "@/lib/helpline";
 const TOKEN = "test-token-not-real";
 const URL_ = "https://resqora.lovable.app/api/public/sms-inbound";
 function sign(params: Record<string, string>) {
-  const data = URL_ + Object.keys(params).sort().map((k) => k + params[k]).join("");
+  const data =
+    URL_ +
+    Object.keys(params)
+      .sort()
+      .map((k) => k + params[k])
+      .join("");
   return createHmac("sha1", TOKEN).update(data).digest("base64");
 }
 

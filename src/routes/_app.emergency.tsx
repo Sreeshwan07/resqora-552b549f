@@ -136,7 +136,9 @@ function EmergencyPage() {
       });
       await refresh();
       if (created.queued) {
-        toast.warning("SOS queued on this device — alerts will start automatically when you reconnect");
+        toast.warning(
+          "SOS queued on this device — alerts will start automatically when you reconnect",
+        );
         return false;
       }
       const email = created.notifications.find((n) => n.channel === "email");
@@ -394,6 +396,7 @@ function EmergencyPage() {
         cancelLabel="Cancel"
         confirmLabel="Send SOS"
         tone="emergency"
+        countdownSeconds={5}
         onConfirm={() => {
           const chosen = pendingType ?? type;
           setPendingType(null);

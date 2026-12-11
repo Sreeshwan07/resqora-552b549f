@@ -37,7 +37,11 @@ export const Route = createFileRoute("/api/public/twilio-status")({
           .update(
             state === "delivered"
               ? { status: "delivered", delivered_at: now }
-              : { status: "failed", failed_at: now, error: `twilio_${params["ErrorCode"] ?? "undelivered"}`.slice(0, 60) },
+              : {
+                  status: "failed",
+                  failed_at: now,
+                  error: `twilio_${params["ErrorCode"] ?? "undelivered"}`.slice(0, 60),
+                },
           )
           .eq("provider_message_id", sid)
           .eq("channel", "sms")

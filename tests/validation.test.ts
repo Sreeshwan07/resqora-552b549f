@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { isValidEmail, isValidMobile, isValidName, mobileSchema, normalizeMobile } from "@/lib/validation";
+import {
+  isValidEmail,
+  isValidMobile,
+  isValidName,
+  mobileSchema,
+  normalizeMobile,
+} from "@/lib/validation";
 
 describe("emergency contact validation", () => {
   it("accepts Indian mobiles starting 6-9, with or without +91", () => {

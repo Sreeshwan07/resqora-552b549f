@@ -94,7 +94,9 @@ async function sendReply(
       message,
       origin ? `${origin.replace(/\/$/, "")}/api/public/twilio-status` : undefined,
     );
-    return r.status === "sent" ? { status: "sent", sid: r.sid } : { status: r.status, error: r.error };
+    return r.status === "sent"
+      ? { status: "sent", sid: r.sid }
+      : { status: r.status, error: r.error };
   }
   // No SMS provider configured: reported as pending, never simulated.
   return { status: "pending", error: "not_configured" };
@@ -186,7 +188,10 @@ export const Route = createFileRoute("/api/public/sms-inbound")({
           // Twilio path: verified with Twilio's own request signature.
           const authToken = process.env["TWILIO_AUTH_TOKEN"]?.trim();
           if (!authToken || !twilioConfigured()) {
-            return json({ error: "sms_not_configured", message: "SMS provider is not configured" }, 503);
+            return json(
+              { error: "sms_not_configured", message: "SMS provider is not configured" },
+              503,
+            );
           }
           raw = await request.text();
           if (raw.length > 8_000) return json({ error: "payload_too_large" }, 413);
@@ -204,7 +209,10 @@ export const Route = createFileRoute("/api/public/sms-inbound")({
         } else {
           if (!secret) {
             // Configuration state, reported plainly — nothing is simulated.
-            return json({ error: "sms_not_configured", message: "SMS provider is not configured" }, 503);
+            return json(
+              { error: "sms_not_configured", message: "SMS provider is not configured" },
+              503,
+            );
           }
           raw = await request.text();
           if (raw.length > 8_000) return json({ error: "payload_too_large" }, 413);

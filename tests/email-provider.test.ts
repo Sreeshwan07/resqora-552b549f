@@ -8,7 +8,13 @@ import {
   verifyResendWebhook,
 } from "@/lib/email-provider.server";
 
-const MSG = { to: "a@example.com", subject: "s", html: "<p>h</p>", text: "h", idempotencyKey: "row-1" };
+const MSG = {
+  to: "a@example.com",
+  subject: "s",
+  html: "<p>h</p>",
+  text: "h",
+  idempotencyKey: "row-1",
+};
 const KEYS = ["RESEND_API_KEY", "EMERGENCY_FROM_EMAIL"] as const;
 
 describe("Resend email provider", () => {
@@ -54,7 +60,9 @@ describe("Resend email provider", () => {
   it("maps provider errors to safe messages without leaking the body", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () => Response.json({ name: "validation_error", message: "SECRET DETAIL" }, { status: 403 })),
+      vi.fn(async () =>
+        Response.json({ name: "validation_error", message: "SECRET DETAIL" }, { status: 403 }),
+      ),
     );
     const r = await sendProviderEmail(MSG);
     expect(r.ok).toBe(false);
@@ -65,7 +73,10 @@ describe("Resend email provider", () => {
   });
 
   it("treats a 200 without an id as a failure, not a send", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => Response.json({})));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => Response.json({})),
+    );
     expect((await sendProviderEmail(MSG)).ok).toBe(false);
   });
 
