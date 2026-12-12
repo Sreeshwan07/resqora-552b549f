@@ -30,6 +30,7 @@ import {
 } from "@/lib/security";
 import { FieldError } from "@/components/system/validated-field";
 import { fieldError } from "@/lib/validation";
+import { safeInternalPath } from "@/lib/safe-path";
 
 const searchSchema = z.object({
   redirect: z.string().optional(),
@@ -77,7 +78,7 @@ function AuthPage() {
   const nameError = fieldError(personNameSchema, fullName, { touched: touched.name });
   const passwordError = fieldError(passwordSchema, password, { touched: touched.password });
 
-  const preferred = search.redirect && search.redirect.startsWith("/") ? search.redirect : null;
+  const preferred = safeInternalPath(search.redirect);
 
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data }) => {

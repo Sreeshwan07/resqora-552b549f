@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { safeInternalPath } from "@/lib/safe-path";
 
 const REMEMBER_KEY = "resqora.remember-me";
 const SESSION_KEY = "resqora.session-active";
@@ -23,7 +24,8 @@ export function markSessionActive() {
 
 export function storeDestination(path: string | undefined) {
   if (typeof window === "undefined") return;
-  if (path && path.startsWith("/")) sessionStorage.setItem(DEST_KEY, path);
+  const safe = safeInternalPath(path);
+  if (safe) sessionStorage.setItem(DEST_KEY, safe);
   else sessionStorage.removeItem(DEST_KEY);
 }
 
@@ -31,7 +33,7 @@ export function takeDestination(): string | null {
   if (typeof window === "undefined") return null;
   const value = sessionStorage.getItem(DEST_KEY);
   sessionStorage.removeItem(DEST_KEY);
-  return value && value.startsWith("/") ? value : null;
+  return safeInternalPath(value);
 }
 
 /** Sends the user to onboarding until their safety profile is complete. */

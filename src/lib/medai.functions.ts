@@ -1,5 +1,4 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { MedAiAssessment } from "@/lib/medai.server";
@@ -27,8 +26,9 @@ export const askMedAi = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => Input.parse(input))
   .handler(async ({ data }): Promise<MedAiAssessment> => {
-    const { enforceLimit } = await import("@/lib/rate-limit.server");
-    enforceLimit(getRequest(), "medai", 20, 60_000);
+    // Durable per-user quota (shared database limiter), checked before the AI call.
+    const { guardPaidEndpoint } = await import("@/lib/paid-guard.server");
+    await guardPaidEndpoint("askMedAi");
     const { runMedAi } = await import("@/lib/medai.server");
     return runMedAi(data);
   });

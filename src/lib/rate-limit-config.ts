@@ -11,7 +11,8 @@ export type PaidEndpoint =
   | "fetchNearbyServices"
   | "geocodeAddress"
   | "reverseGeocodeFn"
-  | "searchPlacesFn";
+  | "searchPlacesFn"
+  | "askMedAi";
 
 export type EndpointLimit = {
   kind: "ai" | "maps";
@@ -29,6 +30,8 @@ export const RATE_LIMIT_CONFIG: Record<PaidEndpoint, EndpointLimit> = {
   geocodeAddress: { kind: "maps", windowSeconds: 60, authenticated: 20, anonymous: 6 },
   reverseGeocodeFn: { kind: "maps", windowSeconds: 60, authenticated: 30, anonymous: 10 },
   searchPlacesFn: { kind: "maps", windowSeconds: 60, authenticated: 20, anonymous: null },
+  // Signed-in only; turns may carry a photo, so the cap is close to the vision ones.
+  askMedAi: { kind: "ai", windowSeconds: 60, authenticated: 10, anonymous: null },
 };
 
 /** Extra per-network cap across all anonymous sessions (trusted edge IP only). */

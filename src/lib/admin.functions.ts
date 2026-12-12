@@ -17,12 +17,16 @@ export const deleteUserAccount = createServerFn({ method: "POST" })
       .eq("user_id", context.userId)
       .eq("role", "admin")
       .maybeSingle();
-    if (error) throw new Error(error.message);
+    if (error) throw new Error("Could not verify administrator access.");
     if (!role) throw new Error("Administrator role required");
     if (data.userId === context.userId) throw new Error("You cannot delete your own account");
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const result = await supabaseAdmin.auth.admin.deleteUser(data.userId);
-    if (result.error) throw new Error(result.error.message);
+    if (result.error) {
+      // Provider detail stays in the server log only.
+      console.error("[admin] account deletion failed", result.error.status);
+      throw new Error("The account could not be deleted.");
+    }
     return { ok: true as const };
   });

@@ -57,6 +57,13 @@
       "when": 1796907218521,
       "tag": "0007_strict_mobile_normalisation",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797049362584,
+      "tag": "0008_security_review_links_and_limits",
+      "breakpoints": true
     }
   ]
 }
