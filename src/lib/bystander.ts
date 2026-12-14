@@ -15,15 +15,13 @@ export type BystanderActivation = {
   already_active: boolean;
   victim_name: string;
   guardian_name: string | null;
-  guardian_email: string | null;
+  guardian_email_on_file: boolean;
   guardian_phone: string | null;
-  guardian_token: string;
   started_at: string;
 };
 
 export type BystanderResult = {
   activation: BystanderActivation;
-  guardianUrl: string;
   /** Only true when EmailJS actually accepted the guardian alert. */
   guardianEmailSent: boolean;
   guardianEmailError: string | null;
@@ -73,15 +71,14 @@ export async function activateBystanderEmergency(input: {
   const activation = data as unknown as BystanderActivation | null;
   if (!activation) throw new Error("Could not activate the emergency. Please call 108.");
 
-  const guardianUrl = guardianLinkFor(activation.emergency_id, activation.guardian_token);
   const guardianEmailSent = false;
   let guardianEmailError: string | null = null;
 
   // Bystanders are unauthenticated: the browser never sends emergency email.
   // Server-side delivery for bystander activations needs a connected provider.
-  if (activation.guardian_email) {
+  if (activation.guardian_email_on_file) {
     guardianEmailError = "Email notification could not be sent.";
   }
 
-  return { activation, guardianUrl, guardianEmailSent, guardianEmailError };
+  return { activation, guardianEmailSent, guardianEmailError };
 }

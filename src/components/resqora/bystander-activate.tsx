@@ -67,7 +67,7 @@ export function BystanderActivate({
         <p className="mt-2 text-sm text-muted-foreground">
           {result.guardianEmailSent
             ? `Guardian alert emailed to ${result.activation.guardian_name ?? "their guardian"}.`
-            : result.activation.guardian_email
+            : result.activation.guardian_email_on_file
               ? "Guardian email could not be confirmed — please call the guardian number above."
               : "No guardian email is on file — please call the guardian number above."}
         </p>
