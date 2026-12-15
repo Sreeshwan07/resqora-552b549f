@@ -20,3 +20,7 @@
 - Email goes through Resend directly (src/lib/email-provider.server.ts). An alert becomes "delivered" only in the signed webhook routes (`/api/public/resend-webhook`, `/api/public/twilio-status`); a database trigger rejects "delivered" from browser sessions — why: delivery must never be claimed without a provider receipt.
 - New schema changes go in drizzle/migrations only; supabase/migrations is frozen history — why: one source of truth for migrations.
 - Tests that touch the real database create only simulation-flagged emergencies and clean up by returned ids (tests/security-db.test.ts, scripts/load-test.ts) — why: the backend is shared with the published app.
+- Any table row carrying `emergency_id` written from a browser session must reference an emergency the writer owns (trigger `enforce_own_emergency_ref`); add that trigger to new such tables — why: token links (guardian/share) must never be mintable for someone else's emergency.
+- Public (signed-out) database functions never return guardian/share tokens or contact emails; guardian-by-email matching requires a confirmed address in auth.users — why: tokens and unproven emails must not grant access to medical or location data.
+- `profiles.approval_status` is admin-only on both insert and update, and users have no delete policy on profiles — why: approval must not be self-grantable.
+- Post-sign-in destinations go through `safeInternalPath` (src/lib/safe-path.ts) — why: prevents redirects to other sites.

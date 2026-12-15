@@ -52,7 +52,8 @@ describe("medical assistant quota", () => {
       },
     };
   };
-  const req = (h: Record<string, string>) => new Request("http://x/", { method: "POST", headers: h });
+  const req = (h: Record<string, string>) =>
+    new Request("http://x/", { method: "POST", headers: h });
   const status = async (p: Promise<unknown>) => {
     try {
       await p;
@@ -63,9 +64,9 @@ describe("medical assistant quota", () => {
   };
 
   it("refuses signed-out callers, even with an anonymous session", async () => {
-    expect(await status(checkPaidEndpoint(req({ [ANON_HEADER]: "anon" }), "askMedAi", deps()))).toBe(
-      401,
-    );
+    expect(
+      await status(checkPaidEndpoint(req({ [ANON_HEADER]: "anon" }), "askMedAi", deps())),
+    ).toBe(401);
   });
   it("stops a signed-in user at the per-minute cap", async () => {
     const d = deps();
