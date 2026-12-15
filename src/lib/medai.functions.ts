@@ -18,17 +18,34 @@ const Input = z.object({
     )
     .max(6_000_000)
     .nullish(),
-  medicalContext: z.string().max(2000).nullish(),
+  /** Only a yes/no: the medical profile itself is read on the server. */
+  shareMedicalHistory: z.boolean().default(false),
 });
 
 /** Authenticated medical-assistant turn: triage, first aid and specialist advice. */
 export const askMedAi = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => Input.parse(input))
-  .handler(async ({ data }): Promise<MedAiAssessment> => {
+  .handler(async ({ data, context }): Promise<MedAiAssessment> => {
     // Durable per-user quota (shared database limiter), checked before the AI call.
     const { guardPaidEndpoint } = await import("@/lib/paid-guard.server");
     await guardPaidEndpoint("askMedAi");
-    const { runMedAi } = await import("@/lib/medai.server");
-    return runMedAi(data);
+    const { runMedAi, profileMedicalContext } = await import("@/lib/medai.server");
+    let medicalContext: string | null = null;
+    if (data.shareMedicalHistory) {
+      // Read from the signed-in user's own saved profile, never from the request.
+      const { data: profile } = await context.supabase
+        .from("profiles")
+        .select("blood_group, allergies, medical_conditions, medications, date_of_birth, gender")
+        .eq("id", context.userId)
+        .maybeSingle();
+      medicalContext = profileMedicalContext(profile);
+    }
+    return runMedAi({
+      language: data.language,
+      message: data.message,
+      history: data.history,
+      imageDataUrl: data.imageDataUrl,
+      medicalContext,
+    });
   });

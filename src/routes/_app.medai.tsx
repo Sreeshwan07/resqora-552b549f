@@ -225,7 +225,7 @@ function MedAiPage() {
           message: prompt,
           history,
           imageDataUrl: attached?.dataUrl ?? null,
-          medicalContext,
+          shareMedicalHistory: shareHistory,
         },
       });
     } catch (error) {

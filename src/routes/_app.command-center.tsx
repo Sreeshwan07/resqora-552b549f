@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { useAccess } from "@/hooks/use-access";
 import { isClosedPhase, phaseLabel } from "@/lib/incident";
 import {
   ASSIGNMENT_STATUSES,
@@ -374,6 +375,8 @@ function Stat({ icon: Icon, label, value }: { icon: typeof Users; label: string;
 
 function DispatchPanel({ incident }: { incident: CommandIncident }) {
   const queryClient = useQueryClient();
+  const { isAdmin } = useAccess();
+  const { user: currentUser } = useAuth();
   const resources = useQuery(resourcesQuery());
   const assignments = useQuery({
     ...assignmentsQuery(incident.id),
@@ -452,46 +455,52 @@ function DispatchPanel({ incident }: { incident: CommandIncident }) {
                 : "no verified community responder accepted"}
           </p>
         </div>
-        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_120px_auto] sm:items-end">
-          <div className="space-y-1.5">
-            <Label htmlFor="resource">Available help</Label>
-            <Select value={resourceId} onValueChange={setResourceId}>
-              <SelectTrigger id="resource">
-                <SelectValue placeholder="Choose an ambulance or team" />
-              </SelectTrigger>
-              <SelectContent>
-                {options.length === 0 ? (
-                  <SelectItem value="none" disabled>
-                    Nothing free right now
-                  </SelectItem>
-                ) : (
-                  options.map((resource) => (
-                    <SelectItem key={resource.id} value={resource.id}>
-                      {resource.name} · {resourceTypeLabel(resource.resource_type)}
+        {!isAdmin ? (
+          <p className="text-sm text-muted-foreground">
+            Only a coordinator can send responders. Help assigned to this incident appears below.
+          </p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_120px_auto] sm:items-end">
+            <div className="space-y-1.5">
+              <Label htmlFor="resource">Available help</Label>
+              <Select value={resourceId} onValueChange={setResourceId}>
+                <SelectTrigger id="resource">
+                  <SelectValue placeholder="Choose an ambulance or team" />
+                </SelectTrigger>
+                <SelectContent>
+                  {options.length === 0 ? (
+                    <SelectItem value="none" disabled>
+                      Nothing free right now
                     </SelectItem>
-                  ))
-                )}
-              </SelectContent>
-            </Select>
+                  ) : (
+                    options.map((resource) => (
+                      <SelectItem key={resource.id} value={resource.id}>
+                        {resource.name} · {resourceTypeLabel(resource.resource_type)}
+                      </SelectItem>
+                    ))
+                  )}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="eta">Arrives in (min)</Label>
+              <Input
+                id="eta"
+                inputMode="numeric"
+                value={eta}
+                onChange={(event) => setEta(event.target.value.replace(/\D/g, ""))}
+                placeholder="12"
+              />
+            </div>
+            <Button
+              onClick={() => dispatch.mutate()}
+              disabled={!resourceId || resourceId === "none" || dispatch.isPending}
+            >
+              <Send className="mr-2 size-4" aria-hidden="true" />
+              Dispatch
+            </Button>
           </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="eta">Arrives in (min)</Label>
-            <Input
-              id="eta"
-              inputMode="numeric"
-              value={eta}
-              onChange={(event) => setEta(event.target.value.replace(/\D/g, ""))}
-              placeholder="12"
-            />
-          </div>
-          <Button
-            onClick={() => dispatch.mutate()}
-            disabled={!resourceId || resourceId === "none" || dispatch.isPending}
-          >
-            <Send className="mr-2 size-4" aria-hidden="true" />
-            Dispatch
-          </Button>
-        </div>
+        )}
 
         <div className="space-y-2">
           {(assignments.data ?? []).length === 0 ? (
@@ -513,23 +522,25 @@ function DispatchPanel({ incident }: { incident: CommandIncident }) {
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant="outline">{assignmentStatusLabel(assignment.status)}</Badge>
-                  <Select
-                    value={assignment.status}
-                    onValueChange={(value) =>
-                      update.mutate({ id: assignment.id, status: value as AssignmentStatus })
-                    }
-                  >
-                    <SelectTrigger className="w-[150px]">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {ASSIGNMENT_STATUSES.map((status) => (
-                        <SelectItem key={status.value} value={status.value}>
-                          {status.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  {isAdmin || assignment.responder_user_id === currentUser?.id ? (
+                    <Select
+                      value={assignment.status}
+                      onValueChange={(value) =>
+                        update.mutate({ id: assignment.id, status: value as AssignmentStatus })
+                      }
+                    >
+                      <SelectTrigger className="w-[150px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {ASSIGNMENT_STATUSES.map((status) => (
+                          <SelectItem key={status.value} value={status.value}>
+                            {status.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  ) : null}
                 </div>
               </div>
             ))

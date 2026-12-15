@@ -287,7 +287,7 @@ function ResqAiPage() {
           message: prompt,
           history: history.slice(-12),
           imageDataUrl: attached?.dataUrl ?? null,
-          medicalContext,
+          shareMedicalHistory: shareProfile,
         },
       });
     } catch (error) {

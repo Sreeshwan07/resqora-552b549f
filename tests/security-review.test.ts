@@ -77,3 +77,21 @@ describe("medical assistant quota", () => {
     expect(await status(checkPaidEndpoint(r(), "askMedAi", d))).toBe(429);
   });
 });
+
+describe("AI action plan", () => {
+  it("is for signed-in users only", async () => {
+    expect(RATE_LIMIT_CONFIG.generateActionPlan.anonymous).toBeNull();
+    const deps: GuardDeps = {
+      verifyUser: async () => "user-1",
+      verifyAnon: async () => "anon-1",
+      consume: async () => ({ allowed: true, retryAfter: 0 }),
+    };
+    await expect(
+      checkPaidEndpoint(
+        new Request("http://x/", { method: "POST", headers: { [ANON_HEADER]: "anon" } }),
+        "generateActionPlan",
+        deps,
+      ),
+    ).rejects.toMatchObject({ status: 401 });
+  });
+});

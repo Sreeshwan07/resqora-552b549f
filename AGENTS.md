@@ -24,3 +24,7 @@
 - Public (signed-out) database functions never return guardian/share tokens or contact emails; guardian-by-email matching requires a confirmed address in auth.users — why: tokens and unproven emails must not grant access to medical or location data.
 - `profiles.approval_status` is admin-only on both insert and update, and users have no delete policy on profiles — why: approval must not be self-grantable.
 - Post-sign-in destinations go through `safeInternalPath` (src/lib/safe-path.ts) — why: prevents redirects to other sites.
+- Account approval is enforced in the database (`caller_is_approved()` in emergency policies, the insert trigger and donor phone lookup), not only in screens — why: unapproved accounts can call the backend directly.
+- Shared responders are dispatched only by admins, and an assignment's status changes only by its responder or an admin — why: incident owners must not commit or release shared units.
+- MedAI prompts are built only by `buildMedAiMessages` (src/lib/medai.server.ts): browser text never gets the system or assistant role, and medical context is read server-side from the caller's profile — why: prevents prompt injection through request fields.
+- AI endpoints that no signed-out screen uses set `anonymous: null` in rate-limit-config — why: paid AI must not be reachable without an account unless a public screen needs it.

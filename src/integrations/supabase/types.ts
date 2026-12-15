@@ -2131,6 +2131,7 @@ export type Database = {
         }
         Returns: Json
       }
+      caller_is_approved: { Args: Record<PropertyKey, never>; Returns: boolean }
       consume_rate_limit: {
         Args: {
           _endpoint: string

@@ -59,6 +59,7 @@ export type IncidentAssignment = {
   id: string;
   emergency_id: string;
   resource_id: string | null;
+  responder_user_id: string | null;
   resource_name: string;
   resource_type: string;
   status: string;
@@ -122,7 +123,7 @@ export const assignmentsQuery = (emergencyId: string | undefined) =>
       const { data, error } = await supabase
         .from("incident_assignments")
         .select(
-          "id, emergency_id, resource_id, resource_name, resource_type, status, eta_minutes, notes, accepted_at, completed_at, created_at",
+          "id, emergency_id, resource_id, responder_user_id, resource_name, resource_type, status, eta_minutes, notes, accepted_at, completed_at, created_at",
         )
         .eq("emergency_id", emergencyId!)
         .order("created_at", { ascending: false });
@@ -158,7 +159,7 @@ export const myAssignmentsQuery = (userId: string | undefined) =>
       const { data, error } = await supabase
         .from("incident_assignments")
         .select(
-          "id, emergency_id, resource_id, resource_name, resource_type, status, eta_minutes, notes, accepted_at, completed_at, created_at",
+          "id, emergency_id, resource_id, responder_user_id, resource_name, resource_type, status, eta_minutes, notes, accepted_at, completed_at, created_at",
         )
         .eq("responder_user_id", userId!)
         .not("status", "in", "(completed,declined)")

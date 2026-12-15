@@ -71,6 +71,20 @@
       "when": 1797261727010,
       "tag": "0009_security_review_access_fixes",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797348745625,
+      "tag": "0010_security_selected_fixes",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797348811620,
+      "tag": "0011_approval_guard_nested_check",
+      "breakpoints": true
     }
   ]
 }

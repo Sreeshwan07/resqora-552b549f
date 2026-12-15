@@ -25,7 +25,7 @@ export const RATE_LIMIT_CONFIG: Record<PaidEndpoint, EndpointLimit> = {
   analyzeEmergencyImage: { kind: "ai", windowSeconds: 60, authenticated: 6, anonymous: 2 },
   analyzeAccidentScene: { kind: "ai", windowSeconds: 60, authenticated: 6, anonymous: 2 },
   analyzeEmergencyDescription: { kind: "ai", windowSeconds: 60, authenticated: 10, anonymous: 4 },
-  generateActionPlan: { kind: "ai", windowSeconds: 60, authenticated: 10, anonymous: 3 },
+  generateActionPlan: { kind: "ai", windowSeconds: 60, authenticated: 10, anonymous: null },
   fetchNearbyServices: { kind: "maps", windowSeconds: 60, authenticated: 30, anonymous: 10 },
   geocodeAddress: { kind: "maps", windowSeconds: 60, authenticated: 20, anonymous: 6 },
   reverseGeocodeFn: { kind: "maps", windowSeconds: 60, authenticated: 30, anonymous: 10 },
