@@ -28,3 +28,4 @@
 - Shared responders are dispatched only by admins, and an assignment's status changes only by its responder or an admin — why: incident owners must not commit or release shared units.
 - MedAI prompts are built only by `buildMedAiMessages` (src/lib/medai.server.ts): browser text never gets the system or assistant role, and medical context is read server-side from the caller's profile — why: prevents prompt injection through request fields.
 - AI endpoints that no signed-out screen uses set `anonymous: null` in rate-limit-config — why: paid AI must not be reachable without an account unless a public screen needs it.
+- Browser regressions live in `tests/browser` and stub PostgREST/server-function responses at the network boundary — why: exercise the real screens without creating incidents, writing medical history, dispatching responders or calling paid AI on the shared backend.

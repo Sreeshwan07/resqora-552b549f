@@ -529,7 +529,10 @@ function DispatchPanel({ incident }: { incident: CommandIncident }) {
                         update.mutate({ id: assignment.id, status: value as AssignmentStatus })
                       }
                     >
-                      <SelectTrigger className="w-[150px]">
+                      <SelectTrigger
+                        className="w-[150px]"
+                        aria-label={`Update status for ${assignment.resource_name}`}
+                      >
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
