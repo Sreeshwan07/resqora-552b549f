@@ -285,15 +285,14 @@ class BackendStub:
     async def handle_server_fn(self, route: Route) -> None:
         request = route.request
         raw = request.post_data or ""
-        payload = request.post_data_json if raw else {}
+        payload = decode_server_fn_payload(request.post_data_json) if raw else {}
         data = payload.get("data") if isinstance(payload, dict) else None
         if isinstance(data, dict) and "shareMedicalHistory" in data:
             self.medai_requests.append(data)
             self.medai_raw_requests.append(raw)
-            await self._json(route, assessment())
+            await self._json(route, {"result": assessment()})
             return
-        print(f"UNMATCHED SERVER FN: {request.url} {raw[:800]}")
-        await self._json(route, {})
+        await self._json(route, {"result": {}})
 
 
 class BrowserRegression(unittest.IsolatedAsyncioTestCase):

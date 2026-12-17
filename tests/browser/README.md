@@ -43,9 +43,13 @@ file; override it with `RESQORA_TEST_SESSION_FILE`.
 Run one file with:
 
 ```sh
-python3 -m unittest discover -s tests/browser -p 'test_command_center.py' -v
-python3 -m unittest discover -s tests/browser -p 'test_medai_profile.py' -v
+python3 -B -m unittest discover -s tests/browser -p 'test_command_center.py' -v
+python3 -B -m unittest discover -s tests/browser -p 'test_medai_profile.py' -v
 ```
 
 Screenshots and failure evidence are written outside the project to
 `/tmp/resqora-browser-regressions/`.
+
+The browser checks verify the consent/request contract, not the live server's
+profile lookup or outbound AI prompt. Existing prompt and database tests cover
+those separate boundaries; no real AI response is exercised here.

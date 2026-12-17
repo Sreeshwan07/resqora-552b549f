@@ -1,5 +1,10 @@
 # RESQORA — Production Readiness Roadmap
 
+## Browser security regressions
+- [x] Command Centre: incident owner, assigned responder and administrator permissions checked in Chromium
+- [x] MedAI: default-off and opted-in saved-profile request privacy checked in Chromium
+- [x] Five browser checks and 59 existing tests passed; ten separate database-security tests skipped
+
 Resumed from the mobile-first audit (Phases 1-37 done).
 
 ## Completed in this pass
